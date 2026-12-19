@@ -18,6 +18,8 @@ The only native dependency is `better-sqlite3`, which ships prebuilt binaries fo
 
 `send_message`, `send_file`, `send_audio_message`, `download_media`, `search_contacts`, `list_chats`, `list_messages`, `get_message_context`, `get_last_interaction`, `get_direct_chat_by_contact`, `get_contact_chats`, `list_groups`, `get_group_info`, `get_unanswered_messages`, `check_connection_status`.
 
+Contact names keep their provenance: saved address-book names outrank verified names, which outrank profile/push names and usernames. History-sync `displayName` values are treated as profile names, not saved names. On connect, the server requests only the `critical_unblock_low` app-state snapshot and applies only `contactAction`/`lidContactAction` mutations to recover saved names; other app-state actions are ignored. LID and phone-number aliases are linked so a saved name also labels the 1-on-1 LID chat.
+
 `get_unanswered_messages` surfaces 1-on-1 chats whose last message is unanswered for longer than a configurable threshold (groups are intentionally excluded). The server also fires a native desktop notification for this on its own (checked every 5 minutes), independent of whether a Claude Code session is open.
 
 ## 1. Install
